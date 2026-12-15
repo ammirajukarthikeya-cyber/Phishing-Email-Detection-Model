@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MailDetect — Phishing Email Detector</title>
+<meta name="description" content="Paste an email and a machine-learning ensemble tells you whether it looks like phishing.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">◆</span> MailDetect</div>
+  <a class="src" href="https://github.com/ammirajukarthikeya-cyber/Phishing-Email-Detection-Model" target="_blank" rel="noopener">Source</a>
+</header>
+
+<main>
+  <section class="intro">
+    <p class="eyebrow">Phishing email detection</p>
+    <h1>Is this email<br><em>trying to hook you?</em></h1>
+    <p class="lede">Paste the subject and body. A Random Forest, Gradient Boosting and Logistic Regression ensemble scores it right here in your browser — nothing is sent anywhere.</p>
+  </section>
+
+  <div class="grid">
+    <form id="form" class="card">
+      <label for="subject">Subject</label>
+      <input id="subject" autocomplete="off" placeholder="e.g. URGENT: Verify your account now">
+      <label for="body">Body</label>
+      <textarea id="body" rows="10" placeholder="Paste the email body here…"></textarea>
+      <div class="actions">
+        <button type="submit" id="go" disabled>Loading model…</button>
+        <span class="samples">Try:
+          <button type="button" class="chip" data-sample="0">Phishing</button>
+          <button type="button" class="chip" data-sample="1">Safe</button>
+          <button type="button" class="chip" data-sample="2">Prize scam</button>
+        </span>
+      </div>
+    </form>
+
+    <section id="result" class="card result empty" aria-live="polite">
+      <p class="placeholder">Your verdict appears here.</p>
+    </section>
+  </div>
+</main>
+
+<footer>Trained on <span id="n">2,000</span> labelled emails · held-out accuracy <span id="acc">—</span>. A screening aid, not a guarantee.</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
